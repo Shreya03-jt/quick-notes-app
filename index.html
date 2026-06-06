@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+    <title>Quick Notes App</title>
+</head>
+
+<body>
+
+    <h1>Quick Notes App</h1>
+
+    <form action="/add" method="POST">
+
+        <textarea
+            name="note"
+            rows="4"
+            cols="40"
+            required>
+        </textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Save Note
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Saved Notes</h2>
+
+    <ul>
+
+        {% for note in notes %}
+
+        <li>{{ note[1] }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+</body>
+
+</html>
